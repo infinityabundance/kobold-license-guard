@@ -1,7 +1,7 @@
-//! license-guard CLI.
-//!   license-guard check   --root <repo>             fail-closed boundary gate (exit 1 on Fail)
-//!   license-guard receipt --root <repo> --out <f>   write the JSON compliance receipt
-use license_guard::{scan, GateVerdict, Policy};
+//! gpl-license-guard CLI.
+//!   gpl-license-guard check   --root <repo>             fail-closed boundary gate (exit 1 on Fail)
+//!   gpl-license-guard receipt --root <repo> --out <f>   write the JSON compliance receipt
+use gpl_license_guard::{scan, GateVerdict, Policy};
 use std::process::exit;
 
 fn arg_after(args: &[String], flag: &str) -> Option<String> {
@@ -10,7 +10,7 @@ fn arg_after(args: &[String], flag: &str) -> Option<String> {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
-    let usage = "usage: license-guard <check|receipt> --root <repo> [--out <file>]";
+    let usage = "usage: gpl-license-guard <check|receipt> --root <repo> [--out <file>]";
     if args.len() < 2 {
         eprintln!("{usage}");
         exit(2);
@@ -25,7 +25,7 @@ fn main() {
     match args[1].as_str() {
         "check" => {
             println!(
-                "license-guard: {:?}  [{}]  license={}  gnu_boundary={:?}  (policy {})",
+                "gpl-license-guard: {:?}  [{}]  license={}  gnu_boundary={:?}  (policy {})",
                 report.verdict, report.project, report.crate_license, report.gnu_boundary, report.policy
             );
             for f in &report.findings {

@@ -1,11 +1,11 @@
 [package]
-name = "license-guard"
+name = "gpl-license-guard"
 version = "0.1.0"
 edition = "2021"
 description = "License-boundary inspection gate: scans a repo/package for GPL/GNU boundary surfaces (vendored source, bundled binaries, library linking, crate licenses) and emits a fail-closed compliance receipt with explicit non-claims."
 authors = ["infinityabundance"]
 license = "Apache-2.0"
-repository = "https://github.com/infinityabundance/license-guard"
+repository = "https://github.com/infinityabundance/gpl-license-guard"
 readme = "README.md"
 publish = false
 

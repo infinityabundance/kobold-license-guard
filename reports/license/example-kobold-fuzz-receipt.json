@@ -1,5 +1,5 @@
 {
-  "schema": "license-guard-receipt-v1",
+  "schema": "gpl-license-guard-receipt-v1",
   "project": "kobold-fuzz",
   "crate_license": "Apache-2.0",
   "policy": "commercial-boundary-v1",

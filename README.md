@@ -1,4 +1,4 @@
-# license-guard
+# gpl-license-guard
 
 An **independent**, general-purpose license-boundary inspection gate that emits a receipt — not a legal
 opinion. It scans a repo (and, later, the distribution artifact) for the practical GPL/LGPL boundary surfaces
@@ -31,16 +31,16 @@ same bucket — this tool keeps them apart.
 
 ## CLI
 ```
-license-guard check   --root <repo>            # fail-closed gate (exit 1 on Fail)
-license-guard receipt --root <repo> --out reports/license/receipt.json
+gpl-license-guard check   --root <repo>            # fail-closed gate (exit 1 on Fail)
+gpl-license-guard receipt --root <repo> --out reports/license/receipt.json
 ```
 
-Doctrine: **no commercial KOBOLD release without a license-guard receipt.**
+Doctrine: **no commercial KOBOLD release without a gpl-license-guard receipt.**
 
 ## Verified on the real ecosystem
 ```
 kobold-fuzz / kobold-courts   -> NoGnuMaterialDetected   Pass            (pure data-boundary forensic tools)
-license-guard          -> NoGnuMaterialDetected   Pass            (no self-flag)
+gpl-license-guard          -> NoGnuMaterialDetected   Pass            (no self-flag)
 kobold-data-shim              -> GnuLibraryLinked         ManualReview    (links LGPL gnucobol-rs)
 gnucobol-rs (commercial pol.) -> GnuSourceVendored        Fail            (vendors the oracle; correctly NOT a commercial crate)
 ```

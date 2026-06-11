@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! # license-guard
+//! # gpl-license-guard
 //!
 //! An **independent**, general-purpose license-boundary inspection gate that emits a **receipt**, not a
 //! legal opinion. It scans a repo (and, later, a distribution artifact) for the practical GPL/LGPL boundary
@@ -346,7 +346,7 @@ pub fn scan(root: impl AsRef<Path>, policy: &Policy) -> ScanReport {
     };
 
     ScanReport {
-        schema: "license-guard-receipt-v1".into(),
+        schema: "gpl-license-guard-receipt-v1".into(),
         project,
         crate_license,
         policy: policy.name.clone(),
