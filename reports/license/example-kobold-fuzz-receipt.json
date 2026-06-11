@@ -1,0 +1,20 @@
+{
+  "schema": "kobold-license-guard-receipt-v1",
+  "project": "kobold-fuzz",
+  "crate_license": "Apache-2.0",
+  "policy": "kobold-commercial-boundary-v1",
+  "verdict": "Pass",
+  "gnu_boundary": "NoGnuMaterialDetected",
+  "gnucobol_source_vendored": false,
+  "gnucobol_binary_bundled": false,
+  "gnucobol_library_linked": false,
+  "external_tools": [],
+  "findings": [],
+  "non_claims": [
+    "not legal advice",
+    "not a substitute for review by counsel",
+    "does not determine copyright ownership",
+    "does not prove the absence of all copied code",
+    "covers only declared inputs and the scanned tree at this commit"
+  ]
+}
