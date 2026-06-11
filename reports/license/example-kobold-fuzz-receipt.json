@@ -1,8 +1,8 @@
 {
-  "schema": "kobold-license-guard-receipt-v1",
+  "schema": "license-guard-receipt-v1",
   "project": "kobold-fuzz",
   "crate_license": "Apache-2.0",
-  "policy": "kobold-commercial-boundary-v1",
+  "policy": "commercial-boundary-v1",
   "verdict": "Pass",
   "gnu_boundary": "NoGnuMaterialDetected",
   "gnucobol_source_vendored": false,

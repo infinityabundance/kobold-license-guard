@@ -1,17 +1,18 @@
 #![forbid(unsafe_code)]
-//! # kobold-license-guard
+//! # license-guard
 //!
-//! A license-boundary inspection gate that emits a **receipt**, not a legal opinion. It scans a repo (and,
-//! later, a distribution artifact) for the practical GPL/LGPL boundary surfaces and classifies them with
-//! typed verdicts, so a commercial KOBOLD release can *prove* its separation continuously instead of
-//! arguing it by hand.
+//! An **independent**, general-purpose license-boundary inspection gate that emits a **receipt**, not a
+//! legal opinion. It scans a repo (and, later, a distribution artifact) for the practical GPL/LGPL boundary
+//! surfaces and classifies them with typed verdicts, so any project -- a commercial release, an open
+//! copyleft derivative, anything -- can *prove* its license posture continuously instead of arguing it by
+//! hand.
 //!
 //! The claim is deliberately narrow: "at this commit, under this policy, no detected GPL/LGPL boundary
 //! violation according to declared machine-checkable rules" -- never "legally safe forever". The receipt
 //! carries an explicit non-claims list.
 //!
-//! Part of the KOBOLD ecosystem (Apache-2.0). Dependency rule: kobold-* MAY depend on gnucobol-rs; never
-//! the reverse. (This crate depends on nothing GNU; it inspects from the outside.)
+//! Independence is the point: this tool depends on nothing GNU and nothing from the projects it audits --
+//! it inspects from the outside, so the auditor is not part of the audited. Apache-2.0.
 
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -77,7 +78,7 @@ impl Policy {
     /// surface, so this policy permits the GNU material and records it factually.
     pub fn lgpl_faithful_derivative() -> Self {
         Policy {
-            name: "kobold-lgpl-faithful-derivative-v1".into(),
+            name: "lgpl-faithful-derivative-v1".into(),
             deny_licenses: Vec::new(), // open copyleft project: nothing denied by license
             manual_review_licenses: Vec::new(),
             allow_link_gnucobol: true,
@@ -92,7 +93,7 @@ impl Policy {
     pub fn commercial_boundary() -> Self {
         let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect();
         Policy {
-            name: "kobold-commercial-boundary-v1".into(),
+            name: "commercial-boundary-v1".into(),
             deny_licenses: s(&[
                 "GPL-2.0-only",
                 "GPL-2.0-or-later",
@@ -345,7 +346,7 @@ pub fn scan(root: impl AsRef<Path>, policy: &Policy) -> ScanReport {
     };
 
     ScanReport {
-        schema: "kobold-license-guard-receipt-v1".into(),
+        schema: "license-guard-receipt-v1".into(),
         project,
         crate_license,
         policy: policy.name.clone(),

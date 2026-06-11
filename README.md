@@ -1,9 +1,10 @@
-# kobold-license-guard
+# license-guard
 
-A **license-boundary inspection gate** that emits a receipt — not a legal opinion. It scans a repo (and,
-later, the distribution artifact) for the practical GPL/LGPL boundary surfaces and classifies them with
-typed verdicts, so a commercial KOBOLD release can *prove* its separation continuously instead of arguing it
-by hand.
+An **independent**, general-purpose license-boundary inspection gate that emits a receipt — not a legal
+opinion. It scans a repo (and, later, the distribution artifact) for the practical GPL/LGPL boundary surfaces
+and classifies them with typed verdicts, so any project can *prove* its license posture continuously instead
+of arguing it by hand. Independence is the point: the tool depends on nothing GNU and nothing from the
+projects it audits — the auditor is not part of the audited.
 
 The claim is deliberately narrow:
 
@@ -30,8 +31,8 @@ same bucket — this tool keeps them apart.
 
 ## CLI
 ```
-kobold-license-guard check   --root <repo>            # fail-closed gate (exit 1 on Fail)
-kobold-license-guard receipt --root <repo> --out reports/license/receipt.json
+license-guard check   --root <repo>            # fail-closed gate (exit 1 on Fail)
+license-guard receipt --root <repo> --out reports/license/receipt.json
 ```
 
 Doctrine: **no commercial KOBOLD release without a license-guard receipt.**
@@ -39,7 +40,7 @@ Doctrine: **no commercial KOBOLD release without a license-guard receipt.**
 ## Verified on the real ecosystem
 ```
 kobold-fuzz / kobold-courts   -> NoGnuMaterialDetected   Pass            (pure data-boundary forensic tools)
-kobold-license-guard          -> NoGnuMaterialDetected   Pass            (no self-flag)
+license-guard          -> NoGnuMaterialDetected   Pass            (no self-flag)
 kobold-data-shim              -> GnuLibraryLinked         ManualReview    (links LGPL gnucobol-rs)
 gnucobol-rs (commercial pol.) -> GnuSourceVendored        Fail            (vendors the oracle; correctly NOT a commercial crate)
 ```
