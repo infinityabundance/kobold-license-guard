@@ -7,7 +7,6 @@ authors = ["infinityabundance"]
 license = "Apache-2.0"
 repository = "https://github.com/infinityabundance/gpl-license-guard"
 readme = "README.md"
-publish = false
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
