@@ -60,6 +60,33 @@ pub struct Policy {
 }
 
 impl Policy {
+    /// Select a built-in policy by name (CLI `--policy`). Accepts short forms (`lgpl`, `derivative`,
+    /// `commercial`). Defaults to the commercial boundary.
+    pub fn by_name(name: &str) -> Self {
+        let n = name.to_ascii_lowercase();
+        if n.contains("lgpl") || n.contains("deriv") {
+            Self::lgpl_faithful_derivative()
+        } else {
+            Self::commercial_boundary()
+        }
+    }
+
+    /// Policy for an LGPL faithful-derivative open repo (e.g. gnucobol-rs): it legitimately vendors the
+    /// admitted oracle and links/inherits copyleft -- those are EXPECTED, not violations. The obligation
+    /// it must honor (stay LGPL, never claim permissive/clean-room) is a documentation claim, not a file
+    /// surface, so this policy permits the GNU material and records it factually.
+    pub fn lgpl_faithful_derivative() -> Self {
+        Policy {
+            name: "kobold-lgpl-faithful-derivative-v1".into(),
+            deny_licenses: Vec::new(), // open copyleft project: nothing denied by license
+            manual_review_licenses: Vec::new(),
+            allow_link_gnucobol: true,
+            allow_vendored_gnucobol_source: true,
+            allow_bundled_gnucobol_binary: true,
+            declared_external_tools: vec!["cobc".into()],
+        }
+    }
+
     /// The default commercial-boundary policy: external oracle OK; no vendored source / bundled binary /
     /// gnucobol linking in a commercial artifact; GPL/AGPL denied; LGPL needs manual review.
     pub fn commercial_boundary() -> Self {
@@ -164,6 +191,34 @@ fn inspect_cargo(root: &Path) -> (String, String, bool) {
             license = v.trim().trim_matches('"').to_string();
         } else if in_deps && (l.starts_with("gnucobol-rs") || l.starts_with("\"gnucobol-rs\"")) {
             links_gnucobol = true;
+        }
+    }
+    // workspace fallback: a virtual manifest has no [package]; read the PRIMARY member under crates/
+    // (prefer the member whose folder name matches the repo, else the first named member).
+    if name.is_empty() {
+        let repo_name = root.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
+        if let Ok(rd) = std::fs::read_dir(root.join("crates")) {
+            let mut members: Vec<_> = rd.flatten().map(|e| e.path()).collect();
+            members.sort();
+            members.sort_by_key(|m| m.file_name().and_then(|n| n.to_str()).map(|n| n != repo_name).unwrap_or(true));
+            for m in members {
+                let mtxt = read_to_string(&m.join("Cargo.toml"));
+                let mut mn = String::new();
+                let mut ml = String::new();
+                for line in mtxt.lines() {
+                    let l = line.trim();
+                    if let Some(v) = l.strip_prefix("name = ") {
+                        mn = v.trim().trim_matches('"').to_string();
+                    } else if let Some(v) = l.strip_prefix("license = ") {
+                        ml = v.trim().trim_matches('"').to_string();
+                    }
+                }
+                if !mn.is_empty() {
+                    name = mn;
+                    license = ml;
+                    break;
+                }
+            }
         }
     }
     (name, license, links_gnucobol)
@@ -371,6 +426,20 @@ mod tests {
         let r = scan(&dir, &Policy::commercial_boundary());
         assert_eq!(r.gnu_boundary, GnuBoundary::GnuSourceVendored);
         assert_eq!(r.verdict, GateVerdict::Fail);
+        cleanup(&dir);
+    }
+
+    #[test]
+    fn vendored_source_passes_under_derivative_policy() {
+        // the SAME vendored-source tree that FAILs the commercial policy PASSes the lgpl-derivative policy:
+        // two correct, opposite verdicts -- that is the separation, machine-checked.
+        let dir = tempdir("deriv");
+        write(&dir, "Cargo.toml", "name = \"gnucobol-rs\"\nlicense = \"LGPL-3.0-or-later\"\n");
+        write(&dir, "research/gnucobol-3.2/libcob/move.c", "/* cob */\n");
+        assert_eq!(scan(&dir, &Policy::commercial_boundary()).verdict, GateVerdict::Fail);
+        let r = scan(&dir, &Policy::lgpl_faithful_derivative());
+        assert_eq!(r.gnu_boundary, GnuBoundary::GnuSourceVendored); // recorded factually
+        assert_eq!(r.verdict, GateVerdict::Pass); // but permitted for an LGPL derivative
         cleanup(&dir);
     }
 

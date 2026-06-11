@@ -16,7 +16,10 @@ fn main() {
         exit(2);
     }
     let root = arg_after(&args, "--root").unwrap_or_else(|| ".".into());
-    let policy = Policy::commercial_boundary();
+    let policy = match arg_after(&args, "--policy") {
+        Some(name) => Policy::by_name(&name),
+        None => Policy::commercial_boundary(),
+    };
     let report = scan(&root, &policy);
 
     match args[1].as_str() {
